@@ -1,0 +1,979 @@
+/* ===========================
+   CSS RESET & GLOBAL STYLES
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --primary-color: #4CAF50;
+    --secondary-color: #2196F3;
+    --danger-color: #f44336;
+    --warning-color: #ff9800;
+    --success-color: #4CAF50;
+    --info-color: #2196F3;
+    
+    /* Neutral Colors */
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   SCREEN MANAGEMENT
+   =========================== */
+.screen {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   SPLASH SCREEN
+   =========================== */
+#splash-screen {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.splash-content {
+    text-align: center;
+    color: white;
+}
+
+.logo-container {
+    margin-bottom: var(--spacing-lg);
+}
+
+.logo-icon {
+    font-size: 120px;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.app-name {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: var(--spacing-sm);
+}
+
+.tagline {
+    font-size: 20px;
+    margin-bottom: var(--spacing-xl);
+    opacity: 0.9;
+}
+
+.loading-spinner {
+    margin-top: var(--spacing-xl);
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===========================
+   CONTAINER & LAYOUT
+   =========================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+/* ===========================
+   LOGIN/REGISTER SCREEN
+   =========================== */
+#login-screen {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+.login-box {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-xl);
+    max-width: 450px;
+    width: 100%;
+}
+
+.logo-small {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.logo-small i {
+    font-size: 60px;
+    color: var(--primary-color);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    background: white;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 18px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.role-select {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+.radio-label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.radio-label:has(input:checked) {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.radio-label input {
+    margin-right: var(--spacing-xs);
+    width: auto;
+}
+
+.radio-label span {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+.btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.btn-large {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 20px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #da190b;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-icon {
+    background: transparent;
+    color: white;
+    padding: var(--spacing-sm);
+    font-size: 24px;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================
+   HEADER
+   =========================== */
+.app-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.app-header h1 {
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* ===========================
+   HOME SCREEN
+   =========================== */
+.welcome-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.welcome-section h2 {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.current-time {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+/* Medicine Card */
+.medicine-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xl);
+}
+
+.next-medicine {
+    border: 3px solid var(--primary-color);
+}
+
+.card-header {
+    background: var(--primary-color);
+    color: white;
+    padding: var(--spacing-md);
+}
+
+.card-header h3 {
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.card-body {
+    padding: var(--spacing-xl);
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.medicine-image {
+    flex-shrink: 0;
+}
+
+.medicine-icon {
+    font-size: 80px;
+    color: var(--primary-color);
+}
+
+.medicine-info {
+    flex: 1;
+}
+
+.medicine-name {
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.medicine-time {
+    font-size: 22px;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-bottom: var(--spacing-xs);
+}
+
+.medicine-dosage {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.medicine-instructions {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.card-footer {
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: #f9f9f9;
+}
+
+/* Schedule Section */
+.schedule-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.schedule-section h3 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.schedule-item {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--primary-color);
+}
+
+.schedule-item.taken {
+    opacity: 0.6;
+    border-left-color: var(--success-color);
+}
+
+.schedule-item.missed {
+    border-left-color: var(--danger-color);
+}
+
+.schedule-info h4 {
+    font-size: 20px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.schedule-info p {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.schedule-status {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-taken {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-missed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* ===========================
+   REMINDER ALERT SCREEN
+   =========================== */
+.reminder-overlay {
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    animation: fadeIn 0.5s ease-in;
+}
+
+.reminder-modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.reminder-header {
+    background: var(--primary-color);
+    color: white;
+    padding: var(--spacing-xl);
+    text-align: center;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.reminder-header i {
+    font-size: 60px;
+    margin-bottom: var(--spacing-md);
+    animation: ring 1s infinite;
+}
+
+@keyframes ring {
+    0%, 100% {
+        transform: rotate(-10deg);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+.reminder-header h2 {
+    font-size: 28px;
+}
+
+.reminder-body {
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.medicine-image-large {
+    margin-bottom: var(--spacing-lg);
+}
+
+.medicine-icon-large {
+    font-size: 120px;
+    color: var(--primary-color);
+}
+
+.medicine-name-large {
+    font-size: 36px;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.medicine-time-large {
+    font-size: 24px;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-bottom: var(--spacing-xs);
+}
+
+.medicine-dosage-large {
+    font-size: 22px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.medicine-instructions-box {
+    background: #f9f9f9;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.medicine-instructions-box p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.reminder-footer {
+    padding: var(--spacing-xl);
+}
+
+/* ===========================
+   MEDICINE DETAIL SCREEN
+   =========================== */
+.medicine-detail-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xl);
+}
+
+.medicine-image-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.medicine-detail-info {
+    padding: var(--spacing-xl);
+}
+
+.medicine-detail-info h1 {
+    font-size: 32px;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    font-size: 20px;
+}
+
+.detail-item i {
+    font-size: 24px;
+    color: var(--primary-color);
+    width: 30px;
+}
+
+.instructions-text {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: var(--spacing-md);
+    background: #f9f9f9;
+    border-radius: var(--radius-sm);
+    margin-top: var(--spacing-sm);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+/* ===========================
+   CAREGIVER DASHBOARD
+   =========================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    font-size: 60px;
+    margin-bottom: var(--spacing-md);
+}
+
+.stat-icon.success {
+    color: var(--success-color);
+}
+
+.stat-icon.warning {
+    color: var(--warning-color);
+}
+
+.stat-icon.info {
+    color: var(--info-color);
+}
+
+.stat-card h3 {
+    font-size: 48px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-card p {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.patient-section,
+.alerts-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.patient-section h3,
+.alerts-section h3 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.patient-list,
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.patient-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.patient-info h4 {
+    font-size: 22px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.patient-info p {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.alert-item {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--warning-color);
+}
+
+.alert-item h4 {
+    font-size: 18px;
+    margin-bottom: var(--spacing-xs);
+    color: var(--danger-color);
+}
+
+.alert-item p {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+/* ===========================
+   MODAL
+   =========================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 24px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.close-modal:hover {
+    color: var(--danger-color);
+}
+
+.modal-content form {
+    padding: var(--spacing-lg);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-lg);
+}
+
+.days-selector {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+}
+
+.day-checkbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-xs);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.day-checkbox:has(input:checked) {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.day-checkbox input {
+    display: none;
+}
+
+.day-checkbox span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+@media (max-width: 768px) {
+    .app-name {
+        font-size: 36px;
+    }
+    
+    .medicine-card .card-body {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================
+   ACCESSIBILITY
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode for better visibility */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Large text mode */
+.large-text {
+    font-size: 120%;
+}
+
+/* Focus styles for keyboard navigation */
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}

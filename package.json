@@ -1,0 +1,28 @@
+{
+  "name": "medicare-elderly-reminder",
+  "version": "1.0.0",
+  "description": "Smart medication reminder system for elderly individuals with caregiver support",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "medication",
+    "reminder",
+    "elderly",
+    "healthcare",
+    "caregiver",
+    "accessibility"
+  ],
+  "author": "MediCare Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/medicare-elderly-reminder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/medicare-elderly-reminder/issues"
+  },
+  "homepage": "https://github.com/yourusername/medicare-elderly-reminder#readme"
+}

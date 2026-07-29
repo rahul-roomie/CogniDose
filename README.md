@@ -1,4 +1,4 @@
-# MediCare - Elderly Medication Reminder System
+# Cognitive Aware Medicine Remainder System
 
 ![MediCare Logo](https://img.shields.io/badge/MediCare-Healthcare-4CAF50)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
